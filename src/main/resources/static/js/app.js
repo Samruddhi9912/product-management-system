@@ -1020,7 +1020,7 @@ document.getElementById("categoryReportForm").addEventListener(
 
 
 /* =========================================
-   TOP STOCK REPORT
+   TOP STOCK REPORT:)
 ========================================= */
 
 document.getElementById("topStockReportForm").addEventListener(
