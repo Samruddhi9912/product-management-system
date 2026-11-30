@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProductDesk | Product Management</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar product-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('homeSection')">
+                <i class="bi bi-box-seam"></i> ProductDesk
+            </a>
+        </div>
+    </nav>
+
+    <!-- ALERT CONTAINER -->
+    <div class="container mt-3" id="alertContainer"></div>
+
+    <main class="container main-container">
+
+        <!-- HOME SECTION -->
+        <section id="homeSection" class="app-section">
+
+            <div class="home-heading">
+                <div>
+                    <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                    <h1>Dashboard</h1>
+                    <p class="section-description">
+                        Manage your products and monitor your inventory.
+                    </p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="row g-4 statistics-row">
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <p>Total Products</p>
+                        <h3 id="totalProducts">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-stack"></i>
+                        </div>
+                        <p>Total Stock</p>
+                        <h3 id="totalStock">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <p>Low Stock Products</p>
+                        <h3 id="lowStockProducts">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="bi bi-currency-rupee"></i>
+                        </div>
+                        <p>Inventory Value</p>
+                        <h3 id="inventoryValue">₹0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- OPERATIONS -->
+            <div class="operations-heading">
+                <h2>Manage Your Inventory</h2>
+                <p>Select an operation to continue.</p>
+            </div>
+
+            <div class="row g-4 operation-grid">
+
+                <!-- ADD PRODUCT -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="operation-card" onclick="showSection('addSection')">
+                        <div class="operation-icon purple">
+                            <i class="bi bi-plus-circle"></i>
+                        </div>
+                        <h5>Add Product</h5>
+                        <p>Add new products to your inventory.</p>
+                        <span class="operation-link">
+                            Get started <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- UPDATE PRODUCT -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="operation-card" onclick="showSection('updateSection')">
+                        <div class="operation-icon blue">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <h5>Update Product</h5>
+                        <p>Edit existing product information.</p>
+                        <span class="operation-link">
+                            Get started <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- VIEW PRODUCTS -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="operation-card" onclick="showSection('viewSection')">
+                        <div class="operation-icon green">
+                            <i class="bi bi-grid"></i>
+                        </div>
+                        <h5>View Products</h5>
+                        <p>View all products in your inventory.</p>
+                        <span class="operation-link">
+                            Get started <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- DELETE PRODUCT -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="operation-card" onclick="showSection('deleteSection')">
+                        <div class="operation-icon red">
+                            <i class="bi bi-trash3"></i>
+                        </div>
+                        <h5>Delete Product</h5>
+                        <p>Remove products from your inventory.</p>
+                        <span class="operation-link">
+                            Get started <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- REPORTS -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="operation-card" onclick="showSection('reportsSection')">
+                        <div class="operation-icon orange">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+                        <h5>Reports</h5>
+                        <p>Generate and view inventory reports.</p>
+                        <span class="operation-link">
+                            Get started <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD PRODUCT SECTION -->
+        <section id="addSection" class="app-section d-none">
+
+            <div class="page-heading">
+                <h2 id="formHeading">Add New Product</h2>
+                <p>Add product details to your inventory.</p>
+            </div>
+
+            <div class="content-card" id="productFormSection">
+
+                <form id="productForm">
+
+                    <div class="row g-4">
+
+                        <!-- PRODUCT ID -->
+                        <div class="col-md-6">
+                            <label for="productId" class="form-label">
+                                Product ID
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="productId"
+                                   readonly>
+                        </div>
+
+                        <!-- CATEGORY -->
+                        <div class="col-md-6">
+                            <label for="category" class="form-label">
+                                Category
+                            </label>
+
+                            <select class="form-select" id="category" required>
+                                <option value="" selected disabled>
+                                    Select a category
+                                </option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Home Appliances">Home Appliances</option>
+                                <option value="Books">Books</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Beauty & Personal Care">
+                                    Beauty & Personal Care
+                                </option>
+                                <option value="Stationery">Stationery</option>
+                            </select>
+                        </div>
+
+                        <!-- PRODUCT NAME -->
+                        <div class="col-md-6">
+
+                            <label for="productName" class="form-label">
+                                Product Name
+                            </label>
+
+                            <div class="product-search-container position-relative">
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="productName"
+                                       autocomplete="off"
+                                       required
+                                       placeholder="Search or type a product name">
+
+                                <div id="productDropdown"
+                                     class="product-dropdown d-none">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- QUANTITY -->
+                        <div class="col-md-6">
+                            <label for="quantity" class="form-label">
+                                Quantity
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="quantity"
+                                   min="0"
+                                   step="1"
+                                   required
+                                   placeholder="Enter quantity">
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="col-md-6">
+                            <label for="price" class="form-label">
+                                Price (₹)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="price"
+                                   min="0.01"
+                                   step="0.01"
+                                   required
+                                   placeholder="Enter price">
+                        </div>
+
+                    </div>
+
+                    <!-- FORM ACTIONS -->
+                  <div class="form-actions mt-4 d-flex justify-content-center gap-3">
+
+    <button type="submit"
+            class="btn btn-primary-custom"
+            id="submitButton">
+        <i class="bi bi-plus-lg"></i> Add Product
+    </button>
+
+    <button type="button"
+            class="btn btn-light-custom"
+            id="clearButton">
+        Clear
+    </button>
+
+    <button type="button"
+            class="btn btn-light-custom d-none"
+            id="cancelEditButton"
+            onclick="resetForm()">
+        Cancel
+    </button>
+
+</div>
+
+                    <!-- BACK TO HOME -->
+                    <div class="mt-3 text-center">
+                        <button type="button"
+                                class="back-button"
+                                onclick="showSection('homeSection')">
+                            <i class="bi bi-arrow-left"></i> Back to Home
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATE PRODUCT SECTION -->
+        <section id="updateSection" class="app-section d-none">
+
+            <div class="page-heading">
+
+                <button class="back-button"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+
+                <h2>Update Product</h2>
+                <p>Select a product to edit its information.</p>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="content-card-heading">
+                    <h5>Product List</h5>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="updateTableBody"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIEW PRODUCTS SECTION -->
+        <section id="viewSection" class="app-section d-none">
+
+            <div class="page-heading">
+
+                <button class="back-button"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+
+                <h2>View Products</h2>
+                <p>Complete list of products in your inventory.</p>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="content-card-heading inventory-heading">
+                    <h5>All Products</h5>
+
+                    <button class="btn btn-light-custom btn-sm"
+                            id="refreshButton">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTableBody"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DELETE PRODUCT SECTION -->
+        <section id="deleteSection" class="app-section d-none">
+
+            <div class="page-heading">
+
+                <button class="back-button"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+
+                <h2>Delete Product</h2>
+                <p>Select a product you want to remove.</p>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="content-card-heading">
+                    <h5>Product List</h5>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="deleteTableBody"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS SECTION -->
+        <section id="reportsSection" class="app-section d-none">
+
+            <div class="page-heading">
+
+                <button class="back-button"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+
+                <h2>Inventory Reports</h2>
+                <p>Generate reports based on your inventory data.</p>
+
+            </div>
+
+            <div class="row g-4 mb-4">
+
+                <!-- PRODUCTS BY PRICE -->
+                <div class="col-md-4">
+                    <div class="content-card report-filter-card">
+
+                        <div class="report-icon purple">
+                            <i class="bi bi-currency-rupee"></i>
+                        </div>
+
+                        <h5>Products by Price</h5>
+
+                        <form id="priceReportForm">
+
+                            <label for="minPrice" class="form-label">
+                                Minimum Price (₹)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control mb-3"
+                                   id="minPrice"
+                                   min="0"
+                                   step="0.01"
+                                   required>
+
+                            <button class="btn btn-primary-custom w-100"
+                                    type="submit">
+                                Generate Report
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- PRODUCTS BY CATEGORY -->
+                <div class="col-md-4">
+                    <div class="content-card report-filter-card">
+
+                        <div class="report-icon blue">
+                            <i class="bi bi-tags"></i>
+                        </div>
+
+                        <h5>Products by Category</h5>
+
+                        <form id="categoryReportForm">
+
+                            <label for="reportCategory" class="form-label">
+                                Category
+                            </label>
+
+                            <input type="text"
+                                   class="form-control mb-3"
+                                   id="reportCategory"
+                                   required
+                                   placeholder="Enter category">
+
+                            <button class="btn btn-primary-custom w-100"
+                                    type="submit">
+                                Generate Report
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- TOP STOCK PRODUCTS -->
+                <div class="col-md-4">
+                    <div class="content-card report-filter-card">
+
+                        <div class="report-icon green">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+
+                        <h5>Top Stock Products</h5>
+
+                        <form id="topStockReportForm">
+
+                            <label for="topStockLimit" class="form-label">
+                                Number of Products
+                            </label>
+
+                            <input type="number"
+                                   class="form-control mb-3"
+                                   id="topStockLimit"
+                                   min="1"
+                                   step="1"
+                                   required
+                                   value="5">
+
+                            <button class="btn btn-primary-custom w-100"
+                                    type="submit">
+                                Generate Report
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- REPORT RESULTS -->
+            <div class="content-card">
+
+                <div class="content-card-heading inventory-heading">
+                    <h5 id="reportTitle">Report Results</h5>
+
+                    <button class="btn btn-light-custom btn-sm"
+                            id="showAllButton">
+                        Show All Products
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTableBody"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <p>© 2026 ProductDesk. Product Management System.</p>
+    </footer>
+
+
+    <!-- =====================================
+         CUSTOM CONFIRMATION MODAL
+    ====================================== -->
+
+    <div class="modal fade"
+         id="confirmationModal"
+         tabindex="-1"
+         aria-labelledby="confirmationTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content confirmation-modal">
+
+                <div class="modal-body text-center p-4">
+
+                    <div class="confirmation-icon mb-3">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+
+                    <h5 id="confirmationTitle" class="mb-2">
+                        Confirm Action
+                    </h5>
+
+                    <p id="confirmationMessage" class="text-muted mb-4">
+                        Are you sure you want to continue?
+                    </p>
+
+                   <div class="d-flex justify-content-center gap-3">
+
+    <button type="button"
+            class="btn btn-primary"
+            id="confirmYesButton">
+        Yes
+    </button>
+
+    <button type="button"
+            class="btn btn-outline-secondary"
+            data-bs-dismiss="modal">
+        No
+    </button>
+
+</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

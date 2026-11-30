@@ -1,0 +1,661 @@
+
+/* =================================
+   PRODUCTDESK - GLOBAL STYLES
+================================= */
+
+:root {
+    --primary: #8064b5;
+    --primary-dark: #684b9c;
+    --lavender-bg: #f7f5fb;
+    --border-color: #e8e2f0;
+    --text-dark: #302d40;
+    --text-muted: #858091;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--lavender-bg);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+}
+
+.main-container {
+    min-height: calc(100vh - 150px);
+    padding-top: 24px;
+    padding-bottom: 55px;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.product-navbar {
+    background: var(--white);
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 12px rgba(48, 45, 64, 0.03);
+}
+
+.navbar-brand {
+    color: var(--primary) !important;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.navbar-brand i {
+    margin-right: 7px;
+}
+
+/* =================================
+   HEADINGS
+================================= */
+
+.home-heading {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 0;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.home-heading h1 {
+    font-size: 34px;
+    margin-bottom: 6px;
+
+    background: linear-gradient(90deg, #302d40, #8064b5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-description,
+.page-heading p {
+    color: var(--text-muted);
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+.operations-heading {
+    margin-top: 38px;
+    margin-bottom: 22px;
+}
+
+.operations-heading h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.operations-heading p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn-primary-custom {
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    padding: 11px 19px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-primary-custom:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.btn-light-custom {
+    background: #f3eff9;
+    color: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 10px 17px;
+    font-weight: 600;
+}
+
+.btn-light-custom:hover {
+    background: #eae3f5;
+    color: var(--primary-dark);
+}
+
+.back-button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    padding: 0;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 23px;
+}
+
+.back-button:hover {
+    color: var(--primary-dark);
+}
+
+/* =================================
+   DASHBOARD STATISTICS
+================================= */
+
+.statistics-row {
+    margin-bottom: 10px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 23px;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(48, 45, 64, 0.025);
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(48, 45, 64, 0.07);
+}
+
+.stat-icon,
+.operation-icon,
+.report-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 21px;
+    margin-bottom: 19px;
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.stat-card h3 {
+    font-size: 27px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ICON COLORS */
+
+.purple {
+    background: #f0eafa;
+    color: #8064b5;
+}
+
+.blue {
+    background: #eaf2ff;
+    color: #5485c7;
+}
+
+.green {
+    background: #e8f5ed;
+    color: #46996b;
+}
+
+.orange {
+    background: #fff1e4;
+    color: #d68a42;
+}
+
+.red {
+    background: #fceaea;
+    color: #d45e5e;
+}
+
+/* =================================
+   OPERATION CARDS
+================================= */
+
+.operation-grid {
+    margin-bottom: 20px;
+}
+
+.operation-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 25px;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 18px rgba(48, 45, 64, 0.025);
+}
+
+.operation-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbbbe4;
+    box-shadow: 0 10px 25px rgba(128, 100, 181, 0.12);
+}
+
+.operation-icon {
+    width: 49px;
+    height: 49px;
+    font-size: 22px;
+    margin-bottom: 19px;
+}
+
+.operation-card h5 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.operation-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.operation-link {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =================================
+   INNER PAGE HEADINGS
+================================= */
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+/* =================================
+   CONTENT CARDS
+================================= */
+
+.content-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 27px;
+    box-shadow: 0 4px 18px rgba(48, 45, 64, 0.025);
+}
+
+.content-card-heading {
+    margin-bottom: 22px;
+}
+
+.content-card-heading h5 {
+    font-size: 17px;
+    margin-bottom: 0;
+}
+
+.inventory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* =================================
+   FORMS
+================================= */
+
+.form-label {
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-control,
+.form-select {
+    min-height: 45px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.12);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =================================
+   TABLES
+================================= */
+
+.table {
+    margin-bottom: 0;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f8f6fb;
+    color: #716b7d;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    font-size: 13px;
+    padding: 15px 13px;
+    border-bottom: 1px solid #f0edf4;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background: #fcfbfe;
+}
+
+/* =================================
+   PRODUCT STATUS
+================================= */
+
+.low-stock {
+    display: inline-block;
+    background: #fff1e4;
+    color: #bd752f;
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.in-stock {
+    display: inline-block;
+    background: #e8f5ed;
+    color: #39835b;
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =================================
+   TABLE ACTION BUTTONS
+================================= */
+
+.action-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 11px;
+    margin-right: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.edit-btn {
+    background: #eee8f8;
+    color: var(--primary-dark);
+}
+
+.delete-btn {
+    background: #fceaea;
+    color: #c34f4f;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+/* =================================
+   REPORTS
+================================= */
+
+.report-filter-card {
+    height: 100%;
+}
+
+.report-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.report-filter-card h5 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   ALERTS
+================================= */
+
+.alert {
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.app-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border-color);
+    padding: 19px 15px;
+    text-align: center;
+}
+
+.app-footer p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =================================
+   COMPACT ADD PRODUCT FORM
+================================= */
+
+#productFormSection {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-radius: 14px;
+}
+
+#productFormSection .form-control,
+#productFormSection .form-select {
+    padding: 10px 12px;
+}
+
+#productFormSection .form-label {
+    margin-bottom: 6px;
+}
+
+#productFormSection .form-actions {
+    margin-top: 24px !important;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 767px) {
+
+    .main-container {
+        padding-top: 22px;
+    }
+
+    .home-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 22px;
+    }
+
+    .home-heading h1 {
+        font-size: 28px;
+    }
+
+    .page-heading h2 {
+        font-size: 24px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .operations-heading {
+        margin-top: 30px;
+    }
+
+    .inventory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #productFormSection {
+        padding: 20px 18px;
+    }
+
+    .form-actions {
+        justify-content: center;
+    }
+}
+
+
+/* ==============================
+   PRODUCT NAME SEARCHABLE DROPDOWN
+============================== */
+
+.product-search-container {
+    position: relative;
+}
+
+.product-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(48, 45, 64, 0.12);
+    z-index: 1000;
+    padding: 6px;
+}
+
+.product-option {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-dark);
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.product-option:hover {
+    background: #f1ecf8;
+    color: var(--primary-dark);
+}
+
+.product-no-results {
+    padding: 10px 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+#addSection h2,
+#addSection p {
+    text-align: center;
+}
+
+
+/* =========================================
+   PRODUCTDESK CONFIRMATION MODAL
+========================================= */
+
+.confirmation-modal {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(48, 45, 64, 0.15);
+}
+
+.confirmation-icon {
+    font-size: 42px;
+    color: var(--primary);
+}
+
+.confirmation-modal h5 {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.confirmation-modal p {
+    font-size: 14px;
+}
+
+.confirmation-modal .btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.confirmation-modal .btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.confirmation-modal .btn {
+    min-width: 100px;
+    border-radius: 8px;
+}
