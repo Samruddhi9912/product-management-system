@@ -6,7 +6,6 @@
 const API_URL = "/api/v1/products";
 
 let allProducts = [];
-let editingProductId = null;
 
 
 /* =========================================
@@ -102,21 +101,25 @@ const categoryProducts = {
 
 
 /* =========================================
-   LOAD PRODUCT SUGGESTIONS
+   GENERIC PRODUCT SUGGESTIONS
 ========================================= */
 
-function updateProductOptions(
+function populateProductSuggestions(
+    productInput,
+    dropdown,
     selectedCategory = "",
     selectedProduct = "",
     showDropdown = true
 ) {
 
-    const productInput = document.getElementById("productName");
-    const dropdown = document.getElementById("productDropdown");
+    if (!productInput || !dropdown) return;
 
     let products = [];
 
-    if (selectedCategory && categoryProducts[selectedCategory]) {
+    if (
+        selectedCategory &&
+        categoryProducts[selectedCategory]
+    ) {
 
         products = [...categoryProducts[selectedCategory]];
 
@@ -126,7 +129,10 @@ function updateProductOptions(
 
     }
 
-    if (selectedProduct && !products.includes(selectedProduct)) {
+    if (
+        selectedProduct &&
+        !products.includes(selectedProduct)
+    ) {
 
         products.unshift(selectedProduct);
 
@@ -176,14 +182,58 @@ function updateProductOptions(
     }
 
     if (showDropdown) {
-
         dropdown.classList.remove("d-none");
-
     } else {
-
         dropdown.classList.add("d-none");
-
     }
+
+}
+
+
+/* =========================================
+   ADD PRODUCT SUGGESTIONS
+========================================= */
+
+function updateProductOptions(
+    selectedCategory = "",
+    selectedProduct = "",
+    showDropdown = true
+) {
+
+    const productInput = document.getElementById("productName");
+    const dropdown = document.getElementById("productDropdown");
+
+    populateProductSuggestions(
+        productInput,
+        dropdown,
+        selectedCategory,
+        selectedProduct,
+        showDropdown
+    );
+
+}
+
+
+/* =========================================
+   UPDATE PRODUCT SUGGESTIONS
+========================================= */
+
+function updateUpdateProductOptions(
+    selectedCategory = "",
+    selectedProduct = "",
+    showDropdown = true
+) {
+
+    const productInput = document.getElementById("updateProductName");
+    const dropdown = document.getElementById("updateProductDropdown");
+
+    populateProductSuggestions(
+        productInput,
+        dropdown,
+        selectedCategory,
+        selectedProduct,
+        showDropdown
+    );
 
 }
 
@@ -261,7 +311,7 @@ function showSection(sectionId) {
 
     }
 
-    if (sectionId === "addSection" && editingProductId === null) {
+    if (sectionId === "addSection") {
 
         loadNextProductId();
 
@@ -324,12 +374,12 @@ async function apiRequest(url, options = {}) {
    ALERT MESSAGES
 ========================================= */
 
-
 function showAlert(message, type = "success") {
 
     const alertContainer = document.getElementById("alertContainer");
 
-    // Clear any previous alert timer
+    if (!alertContainer) return;
+
     if (window.alertTimer) {
         clearTimeout(window.alertTimer);
     }
@@ -350,7 +400,6 @@ function showAlert(message, type = "success") {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    // Automatically remove notification after 5 seconds
     window.alertTimer = setTimeout(function() {
 
         const alert = alertContainer.querySelector(".alert");
@@ -364,7 +413,6 @@ function showAlert(message, type = "success") {
 }
 
 
-
 /* =========================================
    CUSTOM CONFIRMATION MODAL
 ========================================= */
@@ -373,11 +421,17 @@ let confirmationCallback = null;
 
 function showConfirmation(message, callback) {
 
-    document.getElementById("confirmationMessage").textContent = message;
+    const messageElement =
+        document.getElementById("confirmationMessage");
+
+    const modalElement =
+        document.getElementById("confirmationModal");
+
+    if (!messageElement || !modalElement) return;
+
+    messageElement.textContent = message;
 
     confirmationCallback = callback;
-
-    const modalElement = document.getElementById("confirmationModal");
 
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
 
@@ -386,15 +440,15 @@ function showConfirmation(message, callback) {
 }
 
 
-// Execute the action when Yes is clicked
-
 document.getElementById("confirmYesButton").addEventListener(
     "click",
     function() {
 
-        const modalElement = document.getElementById("confirmationModal");
+        const modalElement =
+            document.getElementById("confirmationModal");
 
-        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        const modal =
+            bootstrap.Modal.getOrCreateInstance(modalElement);
 
         modal.hide();
 
@@ -456,21 +510,19 @@ async function loadNextProductId() {
 
     const productIdField = document.getElementById("productId");
 
+    if (!productIdField) return;
+
     try {
 
         const nextId = await apiRequest(`${API_URL}/next-id`);
 
-        if (editingProductId === null) {
-            productIdField.value = nextId;
-        }
+        productIdField.value = nextId;
 
     } catch (error) {
 
         console.error("Loading next product ID failed:", error);
 
-        if (editingProductId === null) {
-            productIdField.value = "Unavailable";
-        }
+        productIdField.value = "Unavailable";
 
     }
 
@@ -490,6 +542,10 @@ async function loadProducts() {
         displayProducts();
         displayUpdateProducts();
         displayDeleteProducts();
+
+        displayUpdateProductIdOptions();
+        displayDeleteProductIdOptions();
+
         updateDashboard();
 
     } catch (error) {
@@ -498,29 +554,44 @@ async function loadProducts() {
 
         showAlert(error.message, "danger");
 
-        document.getElementById("productTableBody").innerHTML = `
-            <tr>
-                <td colspan="7" class="text-center text-danger">
-                    Unable to load products.
-                </td>
-            </tr>
-        `;
+        const productTableBody =
+            document.getElementById("productTableBody");
 
-        document.getElementById("updateTableBody").innerHTML = `
-            <tr>
-                <td colspan="6" class="text-center text-danger">
-                    Unable to load products.
-                </td>
-            </tr>
-        `;
+        const updateTableBody =
+            document.getElementById("updateTableBody");
 
-        document.getElementById("deleteTableBody").innerHTML = `
-            <tr>
-                <td colspan="6" class="text-center text-danger">
-                    Unable to load products.
-                </td>
-            </tr>
-        `;
+        const deleteTableBody =
+            document.getElementById("deleteTableBody");
+
+        if (productTableBody) {
+            productTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center text-danger">
+                        Unable to load products.
+                    </td>
+                </tr>
+            `;
+        }
+
+        if (updateTableBody) {
+            updateTableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-danger">
+                        Unable to load products.
+                    </td>
+                </tr>
+            `;
+        }
+
+        if (deleteTableBody) {
+            deleteTableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-danger">
+                        Unable to load products.
+                    </td>
+                </tr>
+            `;
+        }
 
     }
 
@@ -548,12 +619,34 @@ function updateDashboard() {
             total + Number(product.price) * Number(product.quantity), 0
     );
 
-    document.getElementById("totalProducts").textContent = totalProducts;
-    document.getElementById("totalStock").textContent = totalStock;
-    document.getElementById("lowStockProducts").textContent = lowStockCount;
+    const totalProductsElement =
+        document.getElementById("totalProducts");
 
-    document.getElementById("inventoryValue").textContent =
-        formatPrice(inventoryValue);
+    const totalStockElement =
+        document.getElementById("totalStock");
+
+    const lowStockElement =
+        document.getElementById("lowStockProducts");
+
+    const inventoryValueElement =
+        document.getElementById("inventoryValue");
+
+    if (totalProductsElement) {
+        totalProductsElement.textContent = totalProducts;
+    }
+
+    if (totalStockElement) {
+        totalStockElement.textContent = totalStock;
+    }
+
+    if (lowStockElement) {
+        lowStockElement.textContent = lowStockCount;
+    }
+
+    if (inventoryValueElement) {
+        inventoryValueElement.textContent =
+            formatPrice(inventoryValue);
+    }
 
 }
 
@@ -565,6 +658,8 @@ function updateDashboard() {
 function displayProducts() {
 
     const tableBody = document.getElementById("productTableBody");
+
+    if (!tableBody) return;
 
     if (allProducts.length === 0) {
 
@@ -621,6 +716,8 @@ function displayUpdateProducts() {
 
     const tableBody = document.getElementById("updateTableBody");
 
+    if (!tableBody) return;
+
     if (allProducts.length === 0) {
 
         tableBody.innerHTML = `
@@ -657,12 +754,14 @@ function displayUpdateProducts() {
 
 
 /* =========================================
-   DELETE PRODUCTS TABLE
+   OLD DELETE TABLE - OPTIONAL
 ========================================= */
 
 function displayDeleteProducts() {
 
     const tableBody = document.getElementById("deleteTableBody");
+
+    if (!tableBody) return;
 
     if (allProducts.length === 0) {
 
@@ -700,7 +799,283 @@ function displayDeleteProducts() {
 
 
 /* =========================================
-   SEARCHABLE PRODUCT DROPDOWN EVENTS
+   UPDATE PRODUCT ID DROPDOWN
+========================================= */
+
+function displayUpdateProductIdOptions() {
+
+    const dropdown =
+        document.getElementById("updateProductIdDropdown");
+
+    if (!dropdown) return;
+
+    dropdown.innerHTML = "";
+
+    if (allProducts.length === 0) {
+
+        const noResults = document.createElement("div");
+
+        noResults.className = "product-no-results";
+        noResults.textContent = "No products available.";
+
+        dropdown.appendChild(noResults);
+
+        return;
+
+    }
+
+    allProducts.forEach(product => {
+
+        const option = document.createElement("button");
+
+        option.type = "button";
+        option.className = "product-option";
+
+        option.textContent =
+            `${product.productId} – ${product.productName}`;
+
+        option.addEventListener("click", function() {
+
+            document.getElementById("updateProductId").value =
+                product.productId;
+
+            dropdown.classList.add("d-none");
+
+            loadUpdateProductDetails(product.productId);
+
+        });
+
+        dropdown.appendChild(option);
+
+    });
+
+}
+
+
+/* =========================================
+   LOAD SELECTED UPDATE PRODUCT DETAILS
+========================================= */
+
+async function loadUpdateProductDetails(productId) {
+
+    try {
+
+        const product = await apiRequest(`${API_URL}/${productId}`);
+
+        document.getElementById("updateProductId").value =
+            product.productId;
+
+        document.getElementById("updateCategory").value =
+            product.category;
+
+        document.getElementById("updateProductName").value =
+            product.productName;
+
+        document.getElementById("updatePrice").value =
+            product.price;
+
+        document.getElementById("updateQuantity").value =
+            product.quantity;
+
+        updateUpdateProductOptions(
+            product.category,
+            product.productName,
+            false
+        );
+
+    } catch (error) {
+
+        showAlert(error.message, "danger");
+
+    }
+
+}
+
+
+/* =========================================
+   DELETE PRODUCT FORM VISIBILITY
+========================================= */
+
+function setDeleteFormDetailsVisibility(showDetails) {
+
+    const productIdInput =
+        document.getElementById("deleteProductId");
+
+    const productIdColumn = productIdInput?.parentElement?.parentElement;
+
+    const detailFields = [
+        "deleteCategory",
+        "deleteProductName",
+        "deleteQuantity",
+        "deletePrice"
+    ];
+
+    // Center Product ID initially.
+    if (productIdColumn) {
+
+        if (showDetails) {
+            productIdColumn.classList.remove("mx-auto");
+        } else {
+            productIdColumn.classList.add("mx-auto");
+        }
+
+    }
+
+    // Hide or show the other form fields.
+    detailFields.forEach(id => {
+
+        const field = document.getElementById(id);
+
+        if (field && field.parentElement) {
+
+            field.parentElement.classList.toggle(
+                "d-none",
+                !showDetails
+            );
+
+        }
+
+    });
+
+    // Hide or show the warning.
+    const warning = document.querySelector(
+        "#deleteProductForm .delete-warning"
+    );
+
+    if (warning && warning.parentElement) {
+
+        warning.parentElement.classList.toggle(
+            "d-none",
+            !showDetails
+        );
+
+    }
+
+    // Hide or show Delete and Clear buttons.
+    const formActions = document.querySelector(
+        "#deleteProductForm .form-actions"
+    );
+
+    if (formActions) {
+
+        formActions.classList.toggle(
+            "d-none",
+            !showDetails
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   DELETE PRODUCT ID DROPDOWN
+========================================= */
+
+function displayDeleteProductIdOptions() {
+
+    const dropdown =
+        document.getElementById("deleteProductIdDropdown");
+
+    if (!dropdown) return;
+
+    dropdown.innerHTML = "";
+
+    if (allProducts.length === 0) {
+
+        const noResults = document.createElement("div");
+
+        noResults.className = "product-no-results";
+        noResults.textContent = "No products available.";
+
+        dropdown.appendChild(noResults);
+
+        return;
+
+    }
+
+    allProducts.forEach(product => {
+
+        const option = document.createElement("button");
+
+        option.type = "button";
+        option.className = "product-option";
+
+        option.textContent =
+            `${product.productId} – ${product.productName}`;
+
+        option.addEventListener("click", async function() {
+
+            document.getElementById("deleteProductId").value =
+                product.productId;
+
+            dropdown.classList.add("d-none");
+
+            await loadDeleteProductDetails(product.productId);
+
+        });
+
+        dropdown.appendChild(option);
+
+    });
+
+}
+
+
+/* =========================================
+   LOAD SELECTED DELETE PRODUCT DETAILS
+========================================= */
+
+async function loadDeleteProductDetails(productId) {
+
+    const deleteButton =
+        document.getElementById("deleteSubmitButton");
+
+    if (deleteButton) {
+        deleteButton.disabled = true;
+    }
+
+    setDeleteFormDetailsVisibility(false);
+
+    try {
+
+        const product = await apiRequest(`${API_URL}/${productId}`);
+
+        document.getElementById("deleteProductId").value =
+            product.productId;
+
+        document.getElementById("deleteCategory").value =
+            product.category;
+
+        document.getElementById("deleteProductName").value =
+            product.productName;
+
+        document.getElementById("deletePrice").value =
+            product.price;
+
+        document.getElementById("deleteQuantity").value =
+            product.quantity;
+
+        // Show complete form after details are loaded.
+        setDeleteFormDetailsVisibility(true);
+
+        if (deleteButton) {
+            deleteButton.disabled = false;
+        }
+
+    } catch (error) {
+
+        resetDeleteForm();
+
+        showAlert(error.message, "danger");
+
+    }
+
+}
+
+
+/* =========================================
+   ADD PRODUCT SUGGESTION EVENTS
 ========================================= */
 
 const productInput = document.getElementById("productName");
@@ -729,17 +1104,6 @@ categoryInput.addEventListener("change", function() {
 });
 
 
-document.addEventListener("click", function(event) {
-
-    if (!event.target.closest(".product-search-container")) {
-
-        productDropdown.classList.add("d-none");
-
-    }
-
-});
-
-
 productInput.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
@@ -752,10 +1116,128 @@ productInput.addEventListener("keydown", function(event) {
 
 
 /* =========================================
-   ADD / UPDATE PRODUCT
+   UPDATE PRODUCT DROPDOWN EVENTS
 ========================================= */
 
-// Form submission opens the custom confirmation modal
+const updateProductIdInput =
+    document.getElementById("updateProductId");
+
+const updateProductIdDropdown =
+    document.getElementById("updateProductIdDropdown");
+
+const updateProductNameInput =
+    document.getElementById("updateProductName");
+
+const updateProductDropdown =
+    document.getElementById("updateProductDropdown");
+
+const updateCategoryInput =
+    document.getElementById("updateCategory");
+
+
+updateProductIdInput.addEventListener("click", function() {
+
+    displayUpdateProductIdOptions();
+
+    updateProductIdDropdown.classList.remove("d-none");
+
+});
+
+
+updateProductNameInput.addEventListener("focus", function() {
+
+    updateUpdateProductOptions(updateCategoryInput.value);
+
+});
+
+
+updateProductNameInput.addEventListener("input", function() {
+
+    updateUpdateProductOptions(updateCategoryInput.value);
+
+});
+
+
+updateCategoryInput.addEventListener("change", function() {
+
+    updateUpdateProductOptions(this.value);
+
+});
+
+
+updateProductNameInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        updateProductDropdown.classList.add("d-none");
+
+    }
+
+});
+
+
+/* =========================================
+   DELETE PRODUCT DROPDOWN EVENTS
+========================================= */
+
+const deleteProductIdInput =
+    document.getElementById("deleteProductId");
+
+const deleteProductIdDropdown =
+    document.getElementById("deleteProductIdDropdown");
+
+
+deleteProductIdInput.addEventListener("click", function() {
+
+    displayDeleteProductIdOptions();
+
+    deleteProductIdDropdown.classList.remove("d-none");
+
+});
+
+
+deleteProductIdInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        deleteProductIdDropdown.classList.add("d-none");
+
+    }
+
+});
+
+
+/* =========================================
+   CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+========================================= */
+
+document.addEventListener("click", function(event) {
+
+    const clickedInsideSearch =
+        event.target.closest("#productDropdown") ||
+        event.target.closest("#productName") ||
+        event.target.closest("#updateProductDropdown") ||
+        event.target.closest("#updateProductName") ||
+        event.target.closest("#updateProductIdDropdown") ||
+        event.target.closest("#updateProductId") ||
+        event.target.closest("#deleteProductIdDropdown") ||
+        event.target.closest("#deleteProductId");
+
+    if (!clickedInsideSearch) {
+
+        productDropdown.classList.add("d-none");
+        updateProductDropdown.classList.add("d-none");
+        updateProductIdDropdown.classList.add("d-none");
+        deleteProductIdDropdown.classList.add("d-none");
+
+    }
+
+});
+
+
+/* =========================================
+   ADD PRODUCT FORM SUBMISSION
+========================================= */
 
 document.getElementById("productForm").addEventListener(
     "submit",
@@ -763,19 +1245,18 @@ document.getElementById("productForm").addEventListener(
 
         event.preventDefault();
 
-        const isEditing = editingProductId !== null;
-
-        const message = isEditing
-            ? "Are you sure you want to update this product?"
-            : "Are you sure you want to add this product?";
-
-        showConfirmation(message, saveProduct);
+        showConfirmation(
+            "Are you sure you want to add this product?",
+            saveProduct
+        );
 
     }
 );
 
 
-// Save product after the user clicks Yes
+/* =========================================
+   SAVE NEW PRODUCT
+========================================= */
 
 async function saveProduct() {
 
@@ -800,6 +1281,14 @@ async function saveProduct() {
     }
 
 
+    if (!product.category) {
+
+        showAlert("Please select a category.", "warning");
+        return;
+
+    }
+
+
     if (!Number.isFinite(product.price) || product.price <= 0) {
 
         showAlert("Price must be greater than zero.", "warning");
@@ -818,28 +1307,139 @@ async function saveProduct() {
 
     try {
 
-        if (editingProductId === null) {
+        await apiRequest(API_URL, {
 
-            await apiRequest(API_URL, {
-                method: "POST",
-                body: JSON.stringify(product)
-            });
+            method: "POST",
 
-            showAlert("Product added successfully!");
+            body: JSON.stringify(product)
 
-        } else {
+        });
 
-            await apiRequest(`${API_URL}/${editingProductId}`, {
-                method: "PUT",
-                body: JSON.stringify(product)
-            });
+        showAlert("Product added successfully!");
 
-            showAlert("Product updated successfully!");
+        resetForm();
+
+        await loadProducts();
+
+        showSection("homeSection");
+
+    } catch (error) {
+
+        showAlert(error.message, "danger");
+
+    }
+
+}
+
+
+/* =========================================
+   UPDATE PRODUCT FORM SUBMISSION
+========================================= */
+
+document.getElementById("updateProductForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const productId =
+            document.getElementById("updateProductId").value.trim();
+
+        if (!productId) {
+
+            showAlert("Please select a product ID.", "warning");
+            return;
 
         }
 
+        showConfirmation(
+            "Are you sure you want to update this product?",
+            saveUpdatedProduct
+        );
 
-        resetForm();
+    }
+);
+
+
+/* =========================================
+   SAVE UPDATED PRODUCT
+========================================= */
+
+async function saveUpdatedProduct() {
+
+    const productId =
+        document.getElementById("updateProductId").value.trim();
+
+    const product = {
+
+        productName:
+            document.getElementById("updateProductName").value.trim(),
+
+        category:
+            document.getElementById("updateCategory").value.trim(),
+
+        price:
+            Number(document.getElementById("updatePrice").value),
+
+        quantity:
+            Number(document.getElementById("updateQuantity").value)
+
+    };
+
+
+    if (!productId) {
+
+        showAlert("Please select a product ID.", "warning");
+        return;
+
+    }
+
+
+    if (!product.productName) {
+
+        showAlert("Please enter a product name.", "warning");
+        return;
+
+    }
+
+
+    if (!product.category) {
+
+        showAlert("Please select a category.", "warning");
+        return;
+
+    }
+
+
+    if (!Number.isFinite(product.price) || product.price <= 0) {
+
+        showAlert("Price must be greater than zero.", "warning");
+        return;
+
+    }
+
+
+    if (!Number.isInteger(product.quantity) || product.quantity < 0) {
+
+        showAlert("Quantity must be a non-negative integer.", "warning");
+        return;
+
+    }
+
+
+    try {
+
+        await apiRequest(`${API_URL}/${productId}`, {
+
+            method: "PUT",
+
+            body: JSON.stringify(product)
+
+        });
+
+        showAlert("Product updated successfully!");
+
+        resetUpdateForm();
 
         await loadProducts();
 
@@ -864,33 +1464,28 @@ async function editProduct(productId) {
 
         const product = await apiRequest(`${API_URL}/${productId}`);
 
-        editingProductId = productId;
+        document.getElementById("updateProductId").value =
+            product.productId;
 
-        document.getElementById("productId").value = product.productId;
+        document.getElementById("updateCategory").value =
+            product.category;
 
-        document.getElementById("category").value = product.category;
+        document.getElementById("updateProductName").value =
+            product.productName;
 
-        document.getElementById("productName").value = product.productName;
+        document.getElementById("updatePrice").value =
+            product.price;
 
-        updateProductOptions(
+        document.getElementById("updateQuantity").value =
+            product.quantity;
+
+        updateUpdateProductOptions(
             product.category,
             product.productName,
             false
         );
 
-        document.getElementById("price").value = product.price;
-
-        document.getElementById("quantity").value = product.quantity;
-
-        document.getElementById("formHeading").textContent =
-            "Update Product";
-
-        document.getElementById("submitButton").innerHTML =
-            `<i class="bi bi-check-lg"></i> Save Changes`;
-
-        document.getElementById("cancelEditButton").classList.remove("d-none");
-
-        showSection("addSection");
+        showSection("updateSection");
 
     } catch (error) {
 
@@ -902,14 +1497,12 @@ async function editProduct(productId) {
 
 
 /* =========================================
-   RESET PRODUCT FORM
+   RESET ADD PRODUCT FORM
 ========================================= */
 
 function resetForm() {
 
     document.getElementById("productForm").reset();
-
-    editingProductId = null;
 
     document.getElementById("productId").value = "";
 
@@ -917,21 +1510,138 @@ function resetForm() {
 
     productDropdown.classList.add("d-none");
 
-    document.getElementById("formHeading").textContent =
-        "Add New Product";
-
-    document.getElementById("submitButton").innerHTML =
-        `<i class="bi bi-plus-lg"></i> Add Product`;
-
-    document.getElementById("cancelEditButton").classList.add("d-none");
-
     loadNextProductId();
 
 }
 
 
 /* =========================================
-   DELETE PRODUCT
+   RESET UPDATE PRODUCT FORM
+========================================= */
+
+function resetUpdateForm() {
+
+    document.getElementById("updateProductForm").reset();
+
+    document.getElementById("updateProductId").value = "";
+
+    updateProductIdDropdown.classList.add("d-none");
+
+    updateProductDropdown.innerHTML = "";
+
+    updateProductDropdown.classList.add("d-none");
+
+}
+
+
+/* =========================================
+   RESET DELETE PRODUCT FORM
+========================================= */
+
+function resetDeleteForm() {
+
+    const deleteForm =
+        document.getElementById("deleteProductForm");
+
+    if (deleteForm) {
+        deleteForm.reset();
+    }
+
+    document.getElementById("deleteProductId").value = "";
+
+    document.getElementById("deleteCategory").value = "";
+
+    document.getElementById("deleteProductName").value = "";
+
+    document.getElementById("deletePrice").value = "";
+
+    document.getElementById("deleteQuantity").value = "";
+
+    document.getElementById("deleteProductIdDropdown")
+        .classList.add("d-none");
+
+    document.getElementById("deleteSubmitButton").disabled = true;
+
+    // Return to initial Product ID-only view.
+    setDeleteFormDetailsVisibility(false);
+
+}
+
+
+/* =========================================
+   DELETE FORM SUBMISSION
+========================================= */
+
+document.getElementById("deleteProductForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const productId =
+            document.getElementById("deleteProductId").value.trim();
+
+        if (!productId) {
+
+            showAlert("Please select a product ID.", "warning");
+            return;
+
+        }
+
+        if (document.getElementById("deleteSubmitButton").disabled) {
+            return;
+        }
+
+        showConfirmation(
+            `Are you sure you want to delete product ID ${productId}?`,
+            deleteSelectedProduct
+        );
+
+    }
+);
+
+
+/* =========================================
+   DELETE SELECTED PRODUCT FROM FORM
+========================================= */
+
+async function deleteSelectedProduct() {
+
+    const productId =
+        document.getElementById("deleteProductId").value.trim();
+
+    if (!productId) {
+
+        showAlert("Please select a product ID.", "warning");
+        return;
+
+    }
+
+    try {
+
+        await apiRequest(`${API_URL}/${productId}`, {
+
+            method: "DELETE"
+
+        });
+
+        showAlert("Product deleted successfully!");
+
+        resetDeleteForm();
+
+        await loadProducts();
+
+    } catch (error) {
+
+        showAlert(error.message, "danger");
+
+    }
+
+}
+
+
+/* =========================================
+   DELETE PRODUCT FROM VIEW TABLE
 ========================================= */
 
 async function deleteProduct(productId) {
@@ -945,7 +1655,9 @@ async function deleteProduct(productId) {
     try {
 
         await apiRequest(`${API_URL}/${productId}`, {
+
             method: "DELETE"
+
         });
 
         showAlert("Product deleted successfully!");
@@ -1001,7 +1713,8 @@ document.getElementById("categoryReportForm").addEventListener(
 
         event.preventDefault();
 
-        const category = document.getElementById("reportCategory").value.trim();
+        const category =
+            document.getElementById("reportCategory").value.trim();
 
         if (!category) {
 
@@ -1020,7 +1733,7 @@ document.getElementById("categoryReportForm").addEventListener(
 
 
 /* =========================================
-   TOP STOCK REPORT:)
+   TOP STOCK REPORT
 ========================================= */
 
 document.getElementById("topStockReportForm").addEventListener(
@@ -1079,6 +1792,8 @@ async function generateReport(url, title) {
 function displayReport(products) {
 
     const tableBody = document.getElementById("reportTableBody");
+
+    if (!tableBody) return;
 
     if (products.length === 0) {
 
@@ -1147,7 +1862,7 @@ document.getElementById("refreshButton").addEventListener(
 
 
 /* =========================================
-   CLEAR FORM
+   CLEAR ADD PRODUCT FORM
 ========================================= */
 
 document.getElementById("clearButton").addEventListener(
@@ -1164,10 +1879,52 @@ document.getElementById("clearButton").addEventListener(
 
 
 /* =========================================
+   CLEAR UPDATE PRODUCT FORM
+========================================= */
+
+document.getElementById("updateClearButton").addEventListener(
+    "click",
+    function() {
+
+        showConfirmation(
+            "Are you sure you want to clear the update form?",
+            resetUpdateForm
+        );
+
+    }
+);
+
+
+/* =========================================
+   CLEAR DELETE PRODUCT FORM
+========================================= */
+
+document.getElementById("deleteClearButton").addEventListener(
+    "click",
+    function() {
+
+        resetDeleteForm();
+
+    }
+);
+
+
+/* =========================================
    INITIALIZE APPLICATION
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function() {
+
+    // Start with only Product ID visible.
+    const deleteHeading = document.querySelector(
+        "#deleteSection .page-heading"
+    );
+
+    if (deleteHeading) {
+        deleteHeading.classList.add("text-center");
+    }
+
+    resetDeleteForm();
 
     loadProducts();
 

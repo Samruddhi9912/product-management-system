@@ -287,33 +287,33 @@
                     </div>
 
                     <!-- FORM ACTIONS -->
-                  <div class="form-actions mt-4 d-flex justify-content-center gap-3">
+                    <div class="form-actions mt-4 d-flex justify-content-center gap-3">
 
-    <button type="submit"
-            class="btn btn-primary-custom"
-            id="submitButton">
-        <i class="bi bi-plus-lg"></i> Add Product
-    </button>
+                        <button type="submit"
+                                class="btn btn-primary-custom"
+                                id="submitButton">
+                            <i class="bi bi-plus-lg"></i> Add Product
+                        </button>
 
-    <button type="button"
-            class="btn btn-light-custom"
-            id="clearButton">
-        Clear
-    </button>
+                        <button type="button"
+                                class="btn btn-light-custom"
+                                id="clearButton">
+                            Clear
+                        </button>
 
-    <button type="button"
-            class="btn btn-light-custom d-none"
-            id="cancelEditButton"
-            onclick="resetForm()">
-        Cancel
-    </button>
+                        <button type="button"
+                                class="btn btn-light-custom d-none"
+                                id="cancelEditButton"
+                                onclick="resetForm()">
+                            Cancel
+                        </button>
 
-</div>
+                    </div>
 
                     <!-- BACK TO HOME -->
                     <div class="mt-3 text-center">
                         <button type="button"
-                                class="back-button"
+                                class="back-button back-home-link"
                                 onclick="showSection('homeSection')">
                             <i class="bi bi-arrow-left"></i> Back to Home
                         </button>
@@ -330,41 +330,153 @@
         <section id="updateSection" class="app-section d-none">
 
             <div class="page-heading">
-
-                <button class="back-button"
-                        onclick="showSection('homeSection')">
-                    <i class="bi bi-arrow-left"></i> Back to Home
-                </button>
-
                 <h2>Update Product</h2>
-                <p>Select a product to edit its information.</p>
-
+                <p>Select a product ID and edit its information.</p>
             </div>
 
-            <div class="content-card">
+            <div class="content-card" id="updateProductFormSection">
 
-                <div class="content-card-heading">
-                    <h5>Product List</h5>
-                </div>
+                <form id="updateProductForm">
 
-                <div class="table-responsive">
-                    <table class="table align-middle">
+                    <div class="row g-4">
 
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Product Name</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Quantity</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+                        <!-- PRODUCT ID -->
+                        <div class="col-md-6">
+                            <label for="updateProductId" class="form-label">
+                                Product ID
+                            </label>
 
-                        <tbody id="updateTableBody"></tbody>
+                            <div class="product-search-container position-relative">
+                                <input type="text"
+                                       class="form-control"
+                                       id="updateProductId"
+                                       autocomplete="off"
+                                       readonly
+                                       required
+                                       placeholder="Select a product ID">
 
-                    </table>
-                </div>
+                                <div id="updateProductIdDropdown"
+                                     class="product-dropdown d-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CATEGORY -->
+                        <div class="col-md-6">
+                            <label for="updateCategory" class="form-label">
+                                Category
+                            </label>
+
+                            <select class="form-select"
+                                    id="updateCategory"
+                                    required>
+
+                                <option value="" selected disabled>
+                                    Select a category
+                                </option>
+
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Home Appliances">Home Appliances</option>
+                                <option value="Books">Books</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Beauty & Personal Care">
+                                    Beauty & Personal Care
+                                </option>
+                                <option value="Stationery">Stationery</option>
+
+                            </select>
+                        </div>
+
+                        <!-- PRODUCT NAME -->
+                        <div class="col-md-6">
+
+                            <label for="updateProductName" class="form-label">
+                                Product Name
+                            </label>
+
+                            <div class="product-search-container position-relative">
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="updateProductName"
+                                       autocomplete="off"
+                                       required
+                                       placeholder="Search or type a product name">
+
+                                <div id="updateProductDropdown"
+                                     class="product-dropdown d-none">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- QUANTITY -->
+                        <div class="col-md-6">
+
+                            <label for="updateQuantity" class="form-label">
+                                Quantity
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="updateQuantity"
+                                   min="0"
+                                   step="1"
+                                   required
+                                   placeholder="Enter quantity">
+
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="col-md-6">
+
+                            <label for="updatePrice" class="form-label">
+                                Price (₹)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="updatePrice"
+                                   min="0.01"
+                                   step="0.01"
+                                   required
+                                   placeholder="Enter price">
+
+                        </div>
+
+                    </div>
+
+                    <!-- FORM ACTIONS -->
+                    <div class="form-actions mt-4 d-flex justify-content-center gap-3">
+
+                        <button type="submit"
+                                class="btn btn-primary-custom"
+                                id="updateSubmitButton">
+                            <i class="bi bi-pencil-square"></i> Update Product
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-light-custom"
+                                id="updateClearButton">
+                            Clear
+                        </button>
+
+                    </div>
+
+                    <!-- BACK TO HOME -->
+                    <div class="mt-3 text-center">
+                        <button type="button"
+                                class="back-button back-home-link"
+                                onclick="showSection('homeSection')">
+                            <i class="bi bi-arrow-left"></i> Back to Home
+                        </button>
+                    </div>
+
+                </form>
 
             </div>
 
@@ -423,48 +535,161 @@
 
 
         <!-- DELETE PRODUCT SECTION -->
-        <section id="deleteSection" class="app-section d-none">
 
-            <div class="page-heading">
+<!-- DELETE PRODUCT SECTION -->
+<section id="deleteSection" class="app-section d-none">
 
-                <button class="back-button"
+    <div class="page-heading text-center">
+        <h2>Delete Product</h2>
+        <p>Select a product ID to view its details before deleting.</p>
+    </div>
+
+    <div class="content-card" id="deleteProductFormSection">
+
+        <form id="deleteProductForm">
+
+            <div class="row g-4">
+
+                <!-- PRODUCT ID -->
+                <div class="col-md-6 mx-auto" id="deleteProductIdColumn">
+
+                    <label for="deleteProductId" class="form-label">
+                        Product ID
+                    </label>
+
+                    <div class="product-search-container position-relative">
+
+                        <input type="text"
+                               class="form-control"
+                               id="deleteProductId"
+                               autocomplete="off"
+                               readonly
+                               required
+                               placeholder="Select a product ID">
+
+                        <div id="deleteProductIdDropdown"
+                             class="product-dropdown d-none">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="col-md-6 d-none" id="deleteCategoryColumn">
+
+                    <label for="deleteCategory" class="form-label">
+                        Category
+                    </label>
+
+                    <select class="form-select" id="deleteCategory" disabled>
+                        <option value="">Select a category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Groceries">Groceries</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Home Appliances">Home Appliances</option>
+                        <option value="Books">Books</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                        <option value="Stationery">Stationery</option>
+                    </select>
+
+                </div>
+
+                <!-- PRODUCT NAME -->
+                <div class="col-md-6 d-none" id="deleteProductNameColumn">
+
+                    <label for="deleteProductName" class="form-label">
+                        Product Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="deleteProductName"
+                           readonly
+                           placeholder="Product name">
+
+                </div>
+
+                <!-- QUANTITY -->
+                <div class="col-md-6 d-none" id="deleteQuantityColumn">
+
+                    <label for="deleteQuantity" class="form-label">
+                        Quantity
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="deleteQuantity"
+                           readonly
+                           placeholder="Quantity">
+
+                </div>
+
+                <!-- PRICE -->
+                <div class="col-md-6 d-none" id="deletePriceColumn">
+
+                    <label for="deletePrice" class="form-label">
+                        Price (₹)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="deletePrice"
+                           readonly
+                           placeholder="Price">
+
+                </div>
+
+            </div>
+
+            <!-- DELETE WARNING -->
+            <div class="mt-4 text-center d-none" id="deleteWarning">
+
+                <p class="delete-warning">
+                    Deleting a product is permanent.
+                </p>
+
+            </div>
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions mt-4 d-flex justify-content-center gap-3 d-none"
+                 id="deleteFormActions">
+
+                <button type="submit"
+                        class="btn btn-primary-custom"
+                        id="deleteSubmitButton"
+                        disabled>
+                    <i class="bi bi-trash3"></i> Delete Product
+                </button>
+
+                <button type="button"
+                        class="btn btn-light-custom"
+                        id="deleteClearButton">
+                    Back
+                </button>
+
+            </div>
+
+            <!-- BACK TO HOME -->
+            <div class="mt-3 text-center">
+
+                <button type="button"
+                        class="back-button back-home-link"
                         onclick="showSection('homeSection')">
                     <i class="bi bi-arrow-left"></i> Back to Home
                 </button>
 
-                <h2>Delete Product</h2>
-                <p>Select a product you want to remove.</p>
-
             </div>
 
-            <div class="content-card">
+        </form>
 
-                <div class="content-card-heading">
-                    <h5>Product List</h5>
-                </div>
+    </div>
 
-                <div class="table-responsive">
-                    <table class="table align-middle">
+</section>
 
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Product Name</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Quantity</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="deleteTableBody"></tbody>
-
-                    </table>
-                </div>
-
-            </div>
-
-        </section>
 
 
         <!-- REPORTS SECTION -->
@@ -656,21 +881,21 @@
                         Are you sure you want to continue?
                     </p>
 
-                   <div class="d-flex justify-content-center gap-3">
+                    <div class="d-flex justify-content-center gap-3">
 
-    <button type="button"
-            class="btn btn-primary"
-            id="confirmYesButton">
-        Yes
-    </button>
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="confirmYesButton">
+                            Yes
+                        </button>
 
-    <button type="button"
-            class="btn btn-outline-secondary"
-            data-bs-dismiss="modal">
-        No
-    </button>
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+                            No
+                        </button>
 
-</div>
+                    </div>
 
                 </div>
 

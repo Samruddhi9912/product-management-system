@@ -80,7 +80,6 @@ h1, h2, h3, h4, h5, .navbar-brand {
 .home-heading h1 {
     font-size: 34px;
     margin-bottom: 6px;
-
     background: linear-gradient(90deg, #302d40, #8064b5);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -495,10 +494,12 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 
 /* =================================
-   COMPACT ADD PRODUCT FORM
+   COMPACT ADD, UPDATE AND DELETE FORMS
 ================================= */
 
-#productFormSection {
+#productFormSection,
+#updateProductFormSection,
+#deleteProductFormSection {
     max-width: 850px;
     margin: 0 auto;
     padding: 28px 32px;
@@ -506,15 +507,23 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 
 #productFormSection .form-control,
-#productFormSection .form-select {
+#productFormSection .form-select,
+#updateProductFormSection .form-control,
+#updateProductFormSection .form-select,
+#deleteProductFormSection .form-control,
+#deleteProductFormSection .form-select {
     padding: 10px 12px;
 }
 
-#productFormSection .form-label {
+#productFormSection .form-label,
+#updateProductFormSection .form-label,
+#deleteProductFormSection .form-label {
     margin-bottom: 6px;
 }
 
-#productFormSection .form-actions {
+#productFormSection .form-actions,
+#updateProductFormSection .form-actions,
+#deleteProductFormSection .form-actions {
     margin-top: 24px !important;
 }
 
@@ -559,7 +568,9 @@ h1, h2, h3, h4, h5, .navbar-brand {
         flex-direction: column;
     }
 
-    #productFormSection {
+    #productFormSection,
+    #updateProductFormSection,
+    #deleteProductFormSection {
         padding: 20px 18px;
     }
 
@@ -567,7 +578,6 @@ h1, h2, h3, h4, h5, .navbar-brand {
         justify-content: center;
     }
 }
-
 
 /* ==============================
    PRODUCT NAME SEARCHABLE DROPDOWN
@@ -615,11 +625,10 @@ h1, h2, h3, h4, h5, .navbar-brand {
     font-size: 13px;
 }
 
-#addSection h2,
-#addSection p {
+#addSection .page-heading,
+#updateSection .page-heading {
     text-align: center;
 }
-
 
 /* =========================================
    PRODUCTDESK CONFIRMATION MODAL
@@ -658,4 +667,79 @@ h1, h2, h3, h4, h5, .navbar-brand {
 .confirmation-modal .btn {
     min-width: 100px;
     border-radius: 8px;
+}
+
+/* =========================================
+   SUBTLE HOVER INTERACTIONS
+========================================= */
+
+/* Add, Update and Delete Product white boxes */
+
+#productFormSection,
+#updateProductFormSection,
+#deleteProductFormSection {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#productFormSection:hover,
+#updateProductFormSection:hover,
+#deleteProductFormSection:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(48, 45, 64, 0.10);
+}
+
+/* Input fields */
+
+#productFormSection .form-control,
+#productFormSection .form-select,
+#updateProductFormSection .form-control,
+#updateProductFormSection .form-select,
+#deleteProductFormSection .form-control,
+#deleteProductFormSection .form-select {
+    transition: transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#productFormSection .form-control:hover,
+#productFormSection .form-select:hover,
+#updateProductFormSection .form-control:hover,
+#updateProductFormSection .form-select:hover,
+#deleteProductFormSection .form-control:hover,
+#deleteProductFormSection .form-select:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+}
+
+#productFormSection .form-control:focus,
+#productFormSection .form-select:focus,
+#updateProductFormSection .form-control:focus,
+#updateProductFormSection .form-select:focus,
+#deleteProductFormSection .form-control:focus,
+#deleteProductFormSection .form-select:focus {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.12);
+}
+
+/* Back to Home: underline only on hover */
+
+.back-home-link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-home-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: #a99ac3;
+    color: var(--primary-dark);
+}
+
+
+#deleteCategory:disabled {
+    background-color: var(--bs-body-bg, #fff);
+    color: var(--text-dark);
+    opacity: 1;
 }
