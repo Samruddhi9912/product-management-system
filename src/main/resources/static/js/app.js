@@ -1,8 +1,3 @@
-
-/* =========================================
-   PRODUCTDESK - JAVASCRIPT
-========================================= */
-
 const API_URL = "/api/v1/products";
 
 let allProducts = [];
@@ -566,7 +561,7 @@ async function loadProducts() {
         if (productTableBody) {
             productTableBody.innerHTML = `
                 <tr>
-                    <td colspan="7" class="text-center text-danger">
+                    <td colspan="6" class="text-center text-danger">
                         Unable to load products.
                     </td>
                 </tr>
@@ -665,7 +660,7 @@ function displayProducts() {
 
         tableBody.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center text-muted py-4">
+                <td colspan="6" class="text-center text-muted py-4">
                     No products found.
                 </td>
             </tr>
@@ -689,17 +684,6 @@ function displayProducts() {
                 <td>${formatPrice(product.price)}</td>
                 <td>${product.quantity}</td>
                 <td>${status}</td>
-                <td>
-                    <button class="action-btn edit-btn"
-                            onclick="editProduct(${product.productId})">
-                        <i class="bi bi-pencil"></i> Edit
-                    </button>
-
-                    <button class="action-btn delete-btn"
-                            onclick="deleteProduct(${product.productId})">
-                        <i class="bi bi-trash"></i> Delete
-                    </button>
-                </td>
             </tr>
         `;
 
@@ -1674,6 +1658,64 @@ async function deleteProduct(productId) {
 
 
 /* =========================================
+   REPORT SLIDER
+========================================= */
+
+const reportSlides = document.querySelectorAll(".report-slide");
+
+let currentReportSlide = 0;
+
+function showReportSlide(index) {
+
+    if (reportSlides.length === 0) return;
+
+    reportSlides.forEach(slide => {
+        slide.classList.add("d-none");
+    });
+
+    currentReportSlide = index;
+
+    reportSlides[currentReportSlide].classList.remove("d-none");
+
+    document.getElementById("reportSlideNumber").textContent =
+        `${currentReportSlide + 1} / ${reportSlides.length}`;
+
+}
+
+const reportPreviousButton =
+    document.getElementById("reportPreviousButton");
+
+const reportNextButton =
+    document.getElementById("reportNextButton");
+
+if (reportPreviousButton && reportNextButton) {
+
+    reportPreviousButton.addEventListener("click", function() {
+
+        const previousIndex =
+            (currentReportSlide - 1 + reportSlides.length) %
+            reportSlides.length;
+
+        showReportSlide(previousIndex);
+
+    });
+
+    reportNextButton.addEventListener("click", function() {
+
+        const nextIndex =
+            (currentReportSlide + 1) % reportSlides.length;
+
+        showReportSlide(nextIndex);
+
+    });
+
+}
+
+// Display the first report initially.
+showReportSlide(0);
+
+
+/* =========================================
    PRICE REPORT
 ========================================= */
 
@@ -1718,7 +1760,7 @@ document.getElementById("categoryReportForm").addEventListener(
 
         if (!category) {
 
-            showAlert("Please enter a category.", "warning");
+            showAlert("Please select a category.", "warning");
             return;
 
         }
@@ -1825,30 +1867,125 @@ function displayReport(products) {
 
 
 /* =========================================
-   SHOW ALL PRODUCTS IN REPORTS
+   PRINT REPORT RESULTS
 ========================================= */
 
-document.getElementById("showAllButton").addEventListener(
-    "click",
-    async function() {
+const printReportButton =
+    document.getElementById("printReportButton");
 
-        try {
 
-            const products = await apiRequest(API_URL);
+if (printReportButton) {
 
-            document.getElementById("reportTitle").textContent =
-                "All Products";
+    printReportButton.addEventListener("click", function() {
 
-            displayReport(products);
+        const reportTable =
+            document.querySelector("#reportTableBody")?.closest("table");
 
-        } catch (error) {
+        const reportTitleElement =
+            document.getElementById("reportTitle");
 
-            showAlert(error.message, "danger");
+        if (!reportTable || !reportTitleElement) {
+
+            showAlert(
+                "Report results are not available to print.",
+                "warning"
+            );
+
+            return;
 
         }
 
-    }
-);
+        const printWindow =
+            window.open("", "_blank", "width=900,height=650");
+
+        if (!printWindow) {
+
+            showAlert(
+                "Please allow pop-ups to print the report.",
+                "warning"
+            );
+
+            return;
+
+        }
+
+        const reportTitle = escapeHTML(
+            reportTitleElement.textContent || "Inventory Report"
+        );
+
+        printWindow.document.open();
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html lang="en">
+
+            <head>
+                <meta charset="UTF-8">
+
+                <title>${reportTitle}</title>
+
+                <style>
+
+                    body {
+                        font-family: Arial, sans-serif;
+                        padding: 30px;
+                        color: #302d40;
+                    }
+
+                    h2 {
+                        text-align: center;
+                        margin-bottom: 25px;
+                    }
+
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 10px;
+                        text-align: left;
+                    }
+
+                    th {
+                        background: #f2eef8;
+                    }
+
+                    @media print {
+
+                        body {
+                            padding: 0;
+                        }
+
+                    }
+
+                </style>
+
+            </head>
+
+            <body>
+
+                <h2>${reportTitle}</h2>
+
+                ${reportTable.outerHTML}
+
+            </body>
+
+            </html>
+        `);
+
+        printWindow.document.close();
+
+        printWindow.focus();
+
+        printWindow.print();
+
+        printWindow.close();
+
+    });
+
+}
 
 
 /* =========================================

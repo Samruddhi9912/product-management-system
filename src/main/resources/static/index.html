@@ -184,6 +184,15 @@
         <!-- ADD PRODUCT SECTION -->
         <section id="addSection" class="app-section d-none">
 
+            <!-- TOP LEFT BACK TO HOME -->
+            <div class="mb-3 text-start">
+                <button type="button"
+                        class="back-button back-home-link"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+            </div>
+
             <div class="page-heading">
                 <h2 id="formHeading">Add New Product</h2>
                 <p>Add product details to your inventory.</p>
@@ -310,7 +319,7 @@
 
                     </div>
 
-                    <!-- BACK TO HOME -->
+                    <!-- EXISTING BOTTOM BACK TO HOME -->
                     <div class="mt-3 text-center">
                         <button type="button"
                                 class="back-button back-home-link"
@@ -328,6 +337,15 @@
 
         <!-- UPDATE PRODUCT SECTION -->
         <section id="updateSection" class="app-section d-none">
+
+            <!-- TOP LEFT BACK TO HOME -->
+            <div class="mb-3 text-start">
+                <button type="button"
+                        class="back-button back-home-link"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+            </div>
 
             <div class="page-heading">
                 <h2>Update Product</h2>
@@ -467,7 +485,7 @@
 
                     </div>
 
-                    <!-- BACK TO HOME -->
+                    <!-- EXISTING BOTTOM BACK TO HOME -->
                     <div class="mt-3 text-center">
                         <button type="button"
                                 class="back-button back-home-link"
@@ -486,12 +504,17 @@
         <!-- VIEW PRODUCTS SECTION -->
         <section id="viewSection" class="app-section d-none">
 
-            <div class="page-heading">
-
-                <button class="back-button"
+            <!-- TOP LEFT BACK TO HOME -->
+            <div class="mb-3 text-start">
+                <button type="button"
+                        class="back-button back-home-link"
                         onclick="showSection('homeSection')">
                     <i class="bi bi-arrow-left"></i> Back to Home
                 </button>
+            </div>
+
+            <!-- CENTERED HEADING -->
+            <div class="page-heading text-center">
 
                 <h2>View Products</h2>
                 <p>Complete list of products in your inventory.</p>
@@ -520,7 +543,6 @@
                                 <th>Price</th>
                                 <th>Quantity</th>
                                 <th>Status</th>
-                                <th>Actions</th>
                             </tr>
                         </thead>
 
@@ -531,186 +553,204 @@
 
             </div>
 
-        </section>
-
-
-        <!-- DELETE PRODUCT SECTION -->
-
-<!-- DELETE PRODUCT SECTION -->
-<section id="deleteSection" class="app-section d-none">
-
-    <div class="page-heading text-center">
-        <h2>Delete Product</h2>
-        <p>Select a product ID to view its details before deleting.</p>
-    </div>
-
-    <div class="content-card" id="deleteProductFormSection">
-
-        <form id="deleteProductForm">
-
-            <div class="row g-4">
-
-                <!-- PRODUCT ID -->
-                <div class="col-md-6 mx-auto" id="deleteProductIdColumn">
-
-                    <label for="deleteProductId" class="form-label">
-                        Product ID
-                    </label>
-
-                    <div class="product-search-container position-relative">
-
-                        <input type="text"
-                               class="form-control"
-                               id="deleteProductId"
-                               autocomplete="off"
-                               readonly
-                               required
-                               placeholder="Select a product ID">
-
-                        <div id="deleteProductIdDropdown"
-                             class="product-dropdown d-none">
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- CATEGORY -->
-                <div class="col-md-6 d-none" id="deleteCategoryColumn">
-
-                    <label for="deleteCategory" class="form-label">
-                        Category
-                    </label>
-
-                    <select class="form-select" id="deleteCategory" disabled>
-                        <option value="">Select a category</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Clothing">Clothing</option>
-                        <option value="Groceries">Groceries</option>
-                        <option value="Furniture">Furniture</option>
-                        <option value="Home Appliances">Home Appliances</option>
-                        <option value="Books">Books</option>
-                        <option value="Sports">Sports</option>
-                        <option value="Accessories">Accessories</option>
-                        <option value="Beauty & Personal Care">Beauty & Personal Care</option>
-                        <option value="Stationery">Stationery</option>
-                    </select>
-
-                </div>
-
-                <!-- PRODUCT NAME -->
-                <div class="col-md-6 d-none" id="deleteProductNameColumn">
-
-                    <label for="deleteProductName" class="form-label">
-                        Product Name
-                    </label>
-
-                    <input type="text"
-                           class="form-control"
-                           id="deleteProductName"
-                           readonly
-                           placeholder="Product name">
-
-                </div>
-
-                <!-- QUANTITY -->
-                <div class="col-md-6 d-none" id="deleteQuantityColumn">
-
-                    <label for="deleteQuantity" class="form-label">
-                        Quantity
-                    </label>
-
-                    <input type="number"
-                           class="form-control"
-                           id="deleteQuantity"
-                           readonly
-                           placeholder="Quantity">
-
-                </div>
-
-                <!-- PRICE -->
-                <div class="col-md-6 d-none" id="deletePriceColumn">
-
-                    <label for="deletePrice" class="form-label">
-                        Price (₹)
-                    </label>
-
-                    <input type="number"
-                           class="form-control"
-                           id="deletePrice"
-                           readonly
-                           placeholder="Price">
-
-                </div>
-
-            </div>
-
-            <!-- DELETE WARNING -->
-            <div class="mt-4 text-center d-none" id="deleteWarning">
-
-                <p class="delete-warning">
-                    Deleting a product is permanent.
-                </p>
-
-            </div>
-
-            <!-- FORM ACTIONS -->
-            <div class="form-actions mt-4 d-flex justify-content-center gap-3 d-none"
-                 id="deleteFormActions">
-
-                <button type="submit"
-                        class="btn btn-primary-custom"
-                        id="deleteSubmitButton"
-                        disabled>
-                    <i class="bi bi-trash3"></i> Delete Product
-                </button>
-
-                <button type="button"
-                        class="btn btn-light-custom"
-                        id="deleteClearButton">
-                    Back
-                </button>
-
-            </div>
-
-            <!-- BACK TO HOME -->
-            <div class="mt-3 text-center">
-
+            <!-- EXISTING BOTTOM BACK TO HOME -->
+            <div class="mt-4 text-center">
                 <button type="button"
                         class="back-button back-home-link"
                         onclick="showSection('homeSection')">
                     <i class="bi bi-arrow-left"></i> Back to Home
                 </button>
-
             </div>
 
-        </form>
-
-    </div>
-
-</section>
+        </section>
 
 
+        <!-- DELETE PRODUCT SECTION -->
+        <section id="deleteSection" class="app-section d-none">
 
-        <!-- REPORTS SECTION -->
-        <section id="reportsSection" class="app-section d-none">
-
-            <div class="page-heading">
-
-                <button class="back-button"
+            <!-- TOP LEFT BACK TO HOME -->
+            <div class="mb-3 text-start">
+                <button type="button"
+                        class="back-button back-home-link"
                         onclick="showSection('homeSection')">
                     <i class="bi bi-arrow-left"></i> Back to Home
                 </button>
+            </div>
 
-                <h2>Inventory Reports</h2>
-                <p>Generate reports based on your inventory data.</p>
+            <div class="page-heading text-center">
+                <h2>Delete Product</h2>
+                <p>Select a product ID to view its details before deleting.</p>
+            </div>
+
+            <div class="content-card" id="deleteProductFormSection">
+
+                <form id="deleteProductForm">
+
+                    <div class="row g-4">
+
+                        <!-- PRODUCT ID -->
+                        <div class="col-md-6 mx-auto" id="deleteProductIdColumn">
+
+                            <label for="deleteProductId" class="form-label">
+                                Product ID
+                            </label>
+
+                            <div class="product-search-container position-relative">
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="deleteProductId"
+                                       autocomplete="off"
+                                       readonly
+                                       required
+                                       placeholder="Select a product ID">
+
+                                <div id="deleteProductIdDropdown"
+                                     class="product-dropdown d-none">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CATEGORY -->
+                        <div class="col-md-6 d-none" id="deleteCategoryColumn">
+
+                            <label for="deleteCategory" class="form-label">
+                                Category
+                            </label>
+
+                            <select class="form-select" id="deleteCategory" disabled>
+                                <option value="">Select a category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Home Appliances">Home Appliances</option>
+                                <option value="Books">Books</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                                <option value="Stationery">Stationery</option>
+                            </select>
+
+                        </div>
+
+                        <!-- PRODUCT NAME -->
+                        <div class="col-md-6 d-none" id="deleteProductNameColumn">
+
+                            <label for="deleteProductName" class="form-label">
+                                Product Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="deleteProductName"
+                                   readonly
+                                   placeholder="Product name">
+
+                        </div>
+
+                        <!-- QUANTITY -->
+                        <div class="col-md-6 d-none" id="deleteQuantityColumn">
+
+                            <label for="deleteQuantity" class="form-label">
+                                Quantity
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="deleteQuantity"
+                                   readonly
+                                   placeholder="Quantity">
+
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="col-md-6 d-none" id="deletePriceColumn">
+
+                            <label for="deletePrice" class="form-label">
+                                Price (₹)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="deletePrice"
+                                   readonly
+                                   placeholder="Price">
+
+                        </div>
+
+                    </div>
+
+                    <!-- DELETE WARNING -->
+                    <div class="mt-4 text-center d-none" id="deleteWarning">
+
+                        <p class="delete-warning">
+                            Deleting a product is permanent.
+                        </p>
+
+                    </div>
+
+                    <!-- FORM ACTIONS -->
+                    <div class="form-actions mt-4 d-flex justify-content-center gap-3 d-none"
+                         id="deleteFormActions">
+
+                        <button type="submit"
+                                class="btn btn-primary-custom"
+                                id="deleteSubmitButton"
+                                disabled>
+                            <i class="bi bi-trash3"></i> Delete Product
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-light-custom"
+                                id="deleteClearButton">
+                            Back
+                        </button>
+
+                    </div>
+
+                    <!-- EXISTING BOTTOM BACK TO HOME -->
+                    <div class="mt-3 text-center">
+
+                        <button type="button"
+                                class="back-button back-home-link"
+                                onclick="showSection('homeSection')">
+                            <i class="bi bi-arrow-left"></i> Back to Home
+                        </button>
+
+                    </div>
+
+                </form>
 
             </div>
 
-            <div class="row g-4 mb-4">
+        </section>
+
+
+        <!-- REPORTS SECTION -->
+        <!-- REPORTS SECTION -->
+        <section id="reportsSection" class="app-section d-none">
+
+            <!-- TOP LEFT BACK TO HOME -->
+            <div class="mb-3 text-start">
+                <button type="button"
+                        class="back-button back-home-link"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+            </div>
+
+            <div class="page-heading text-center">
+                <h2>Inventory Reports</h2>
+                <p>Generate reports based on your inventory data.</p>
+            </div>
+
+            <div class="report-slider-container mb-4">>
 
                 <!-- PRODUCTS BY PRICE -->
-                <div class="col-md-4">
+                <div class="report-slide active">
                     <div class="content-card report-filter-card">
 
                         <div class="report-icon purple">
@@ -730,7 +770,8 @@
                                    id="minPrice"
                                    min="0"
                                    step="0.01"
-                                   required>
+                                   required
+                                   placeholder="Enter minimum price (e.g., 100.00)">
 
                             <button class="btn btn-primary-custom w-100"
                                     type="submit">
@@ -738,12 +779,11 @@
                             </button>
 
                         </form>
-
                     </div>
                 </div>
 
                 <!-- PRODUCTS BY CATEGORY -->
-                <div class="col-md-4">
+                <div class="report-slide d-none">
                     <div class="content-card report-filter-card">
 
                         <div class="report-icon blue">
@@ -758,11 +798,25 @@
                                 Category
                             </label>
 
-                            <input type="text"
-                                   class="form-control mb-3"
-                                   id="reportCategory"
-                                   required
-                                   placeholder="Enter category">
+                            <select class="form-select mb-3"
+                                    id="reportCategory"
+                                    required>
+
+                                <option value="" selected disabled>
+                                    Select a category
+                                </option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Home Appliances">Home Appliances</option>
+                                <option value="Books">Books</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                                <option value="Stationery">Stationery</option>
+
+                            </select>
 
                             <button class="btn btn-primary-custom w-100"
                                     type="submit">
@@ -770,12 +824,11 @@
                             </button>
 
                         </form>
-
                     </div>
                 </div>
 
                 <!-- TOP STOCK PRODUCTS -->
-                <div class="col-md-4">
+                <div class="report-slide d-none">
                     <div class="content-card report-filter-card">
 
                         <div class="report-icon green">
@@ -796,7 +849,7 @@
                                    min="1"
                                    step="1"
                                    required
-                                   value="5">
+                                   placeholder="Enter number of products (e.g., 5)">
 
                             <button class="btn btn-primary-custom w-100"
                                     type="submit">
@@ -804,9 +857,27 @@
                             </button>
 
                         </form>
-
                     </div>
                 </div>
+
+            </div>
+
+            <!-- REPORT NAVIGATION -->
+            <div class="report-navigation d-flex justify-content-center align-items-center gap-4 mb-4">
+
+                <button type="button"
+                        class="btn btn-light-custom"
+                        id="reportPreviousButton">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <span id="reportSlideNumber">1 / 3</span>
+
+                <button type="button"
+                        class="btn btn-light-custom"
+                        id="reportNextButton">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
 
             </div>
 
@@ -814,15 +885,19 @@
             <div class="content-card">
 
                 <div class="content-card-heading inventory-heading">
+
                     <h5 id="reportTitle">Report Results</h5>
 
                     <button class="btn btn-light-custom btn-sm"
-                            id="showAllButton">
-                        Show All Products
+                            id="printReportButton"
+                            type="button">
+                        <i class="bi bi-printer"></i> Print
                     </button>
+
                 </div>
 
                 <div class="table-responsive">
+
                     <table class="table align-middle">
 
                         <thead>
@@ -838,7 +913,18 @@
                         <tbody id="reportTableBody"></tbody>
 
                     </table>
+
                 </div>
+            </div>
+
+            <!-- EXISTING BOTTOM BACK TO HOME -->
+            <div class="mt-4 text-center">
+
+                <button type="button"
+                        class="back-button back-home-link"
+                        onclick="showSection('homeSection')">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
 
             </div>
 

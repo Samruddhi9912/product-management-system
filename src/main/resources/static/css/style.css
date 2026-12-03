@@ -1,4 +1,3 @@
-
 /* =================================
    PRODUCTDESK - GLOBAL STYLES
 ================================= */
@@ -157,6 +156,37 @@ h1, h2, h3, h4, h5, .navbar-brand {
     color: var(--primary-dark);
 }
 
+/* Back to Home links: underline only on hover */
+.back-home-link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-home-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: #a99ac3;
+}
+
+/* Top-left Back to Home links used in the five inner sections */
+#addSection > .mb-3.text-start,
+#updateSection > .mb-3.text-start,
+#viewSection > .mb-3.text-start,
+#deleteSection > .mb-3.text-start,
+#reportsSection > .mb-3.text-start {
+    margin-bottom: 12px !important;
+}
+
+#addSection > .mb-3.text-start .back-button,
+#updateSection > .mb-3.text-start .back-button,
+#viewSection > .mb-3.text-start .back-button,
+#deleteSection > .mb-3.text-start .back-button,
+#reportsSection > .mb-3.text-start .back-button {
+    margin-bottom: 0;
+}
+
 /* =================================
    DASHBOARD STATISTICS
 ================================= */
@@ -299,6 +329,11 @@ h1, h2, h3, h4, h5, .navbar-brand {
     margin-bottom: 8px;
 }
 
+#addSection .page-heading,
+#updateSection .page-heading {
+    text-align: center;
+}
+
 /* =================================
    CONTENT CARDS
 ================================= */
@@ -358,6 +393,104 @@ h1, h2, h3, h4, h5, .navbar-brand {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+/* Compact Add and Update forms */
+#productFormSection,
+#updateProductFormSection {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-radius: 14px;
+}
+
+#productFormSection .form-control,
+#productFormSection .form-select,
+#updateProductFormSection .form-control,
+#updateProductFormSection .form-select {
+    padding: 10px 12px;
+}
+
+#productFormSection .form-label,
+#updateProductFormSection .form-label {
+    margin-bottom: 6px;
+}
+
+#productFormSection .form-actions,
+#updateProductFormSection .form-actions {
+    margin-top: 24px !important;
+}
+
+/* Compact Delete Product form */
+#deleteSection #deleteProductFormSection {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 22px 26px;
+    border-radius: 14px;
+}
+
+#deleteSection #deleteProductIdColumn {
+    max-width: 100%;
+}
+
+#deleteProductFormSection .form-control,
+#deleteProductFormSection .form-select {
+    padding: 9px 12px;
+}
+
+#deleteProductFormSection .form-label {
+    margin-bottom: 6px;
+}
+
+#deleteProductFormSection .form-actions {
+    margin-top: 18px !important;
+}
+
+/* Subtle hover interactions for form cards */
+#productFormSection,
+#updateProductFormSection,
+#deleteProductFormSection {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#productFormSection:hover,
+#updateProductFormSection:hover,
+#deleteProductFormSection:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(48, 45, 64, 0.10);
+}
+
+/* Input hover and focus interactions */
+#productFormSection .form-control,
+#productFormSection .form-select,
+#updateProductFormSection .form-control,
+#updateProductFormSection .form-select,
+#deleteProductFormSection .form-control,
+#deleteProductFormSection .form-select {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#productFormSection .form-control:hover,
+#productFormSection .form-select:hover,
+#updateProductFormSection .form-control:hover,
+#updateProductFormSection .form-select:hover,
+#deleteProductFormSection .form-control:hover,
+#deleteProductFormSection .form-select:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+}
+
+#productFormSection .form-control:focus,
+#productFormSection .form-select:focus,
+#updateProductFormSection .form-control:focus,
+#updateProductFormSection .form-select:focus,
+#deleteProductFormSection .form-control:focus,
+#deleteProductFormSection .form-select:focus {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.12);
 }
 
 /* =================================
@@ -463,125 +596,44 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 
 .report-filter-card h5 {
-    font-size: 16px;
-    margin-bottom: 20px;
+    font-size: 17px;
+    margin-bottom: 18px;
 }
 
-/* =================================
-   ALERTS
-================================= */
-
-.alert {
-    border-radius: 9px;
-    font-size: 14px;
+.report-slider-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
 }
 
-/* =================================
-   FOOTER
-================================= */
-
-.app-footer {
-    background: var(--white);
-    border-top: 1px solid var(--border-color);
-    padding: 19px 15px;
-    text-align: center;
-}
-
-.app-footer p {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin: 0;
-}
-
-/* =================================
-   COMPACT ADD, UPDATE AND DELETE FORMS
-================================= */
-
-#productFormSection,
-#updateProductFormSection,
-#deleteProductFormSection {
-    max-width: 850px;
+.report-slider-container .report-slide {
+    width: 100%;
+    max-width: 720px;
+    flex: 0 1 720px;
     margin: 0 auto;
-    padding: 28px 32px;
-    border-radius: 14px;
 }
 
-#productFormSection .form-control,
-#productFormSection .form-select,
-#updateProductFormSection .form-control,
-#updateProductFormSection .form-select,
-#deleteProductFormSection .form-control,
-#deleteProductFormSection .form-select {
-    padding: 10px 12px;
+.report-slider-container .report-filter-card {
+    width: 100%;
+    padding: 24px 28px;
+    border-radius: 16px;
 }
 
-#productFormSection .form-label,
-#updateProductFormSection .form-label,
-#deleteProductFormSection .form-label {
-    margin-bottom: 6px;
+.report-filter-card .form-control,
+.report-filter-card .form-select {
+    min-height: 46px;
+    font-size: 15px;
 }
 
-#productFormSection .form-actions,
-#updateProductFormSection .form-actions,
-#deleteProductFormSection .form-actions {
-    margin-top: 24px !important;
+.report-filter-card .btn {
+    min-height: 46px;
+    font-size: 15px;
 }
 
 /* =================================
-   RESPONSIVE DESIGN
-================================= */
-
-@media (max-width: 767px) {
-
-    .main-container {
-        padding-top: 22px;
-    }
-
-    .home-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-bottom: 22px;
-    }
-
-    .home-heading h1 {
-        font-size: 28px;
-    }
-
-    .page-heading h2 {
-        font-size: 24px;
-    }
-
-    .content-card {
-        padding: 18px;
-    }
-
-    .stat-card {
-        padding: 19px;
-    }
-
-    .operations-heading {
-        margin-top: 30px;
-    }
-
-    .inventory-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    #productFormSection,
-    #updateProductFormSection,
-    #deleteProductFormSection {
-        padding: 20px 18px;
-    }
-
-    .form-actions {
-        justify-content: center;
-    }
-}
-
-/* ==============================
    PRODUCT NAME SEARCHABLE DROPDOWN
-============================== */
+================================= */
 
 .product-search-container {
     position: relative;
@@ -625,14 +677,9 @@ h1, h2, h3, h4, h5, .navbar-brand {
     font-size: 13px;
 }
 
-#addSection .page-heading,
-#updateSection .page-heading {
-    text-align: center;
-}
-
-/* =========================================
-   PRODUCTDESK CONFIRMATION MODAL
-========================================= */
+/* =================================
+   CONFIRMATION MODAL
+================================= */
 
 .confirmation-modal {
     border: none;
@@ -669,77 +716,128 @@ h1, h2, h3, h4, h5, .navbar-brand {
     border-radius: 8px;
 }
 
-/* =========================================
-   SUBTLE HOVER INTERACTIONS
-========================================= */
+/* =================================
+   ALERTS
+================================= */
 
-/* Add, Update and Delete Product white boxes */
-
-#productFormSection,
-#updateProductFormSection,
-#deleteProductFormSection {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+.alert {
+    border-radius: 9px;
+    font-size: 14px;
 }
 
-#productFormSection:hover,
-#updateProductFormSection:hover,
-#deleteProductFormSection:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 28px rgba(48, 45, 64, 0.10);
+/* =================================
+   FOOTER
+================================= */
+
+.app-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border-color);
+    padding: 19px 15px;
+    text-align: center;
 }
 
-/* Input fields */
-
-#productFormSection .form-control,
-#productFormSection .form-select,
-#updateProductFormSection .form-control,
-#updateProductFormSection .form-select,
-#deleteProductFormSection .form-control,
-#deleteProductFormSection .form-select {
-    transition: transform 0.2s ease,
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
+.app-footer p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 0;
 }
 
-#productFormSection .form-control:hover,
-#productFormSection .form-select:hover,
-#updateProductFormSection .form-control:hover,
-#updateProductFormSection .form-select:hover,
-#deleteProductFormSection .form-control:hover,
-#deleteProductFormSection .form-select:hover {
-    transform: translateY(-1px);
-    border-color: var(--primary);
-}
-
-#productFormSection .form-control:focus,
-#productFormSection .form-select:focus,
-#updateProductFormSection .form-control:focus,
-#updateProductFormSection .form-select:focus,
-#deleteProductFormSection .form-control:focus,
-#deleteProductFormSection .form-select:focus {
-    transform: translateY(-1px);
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.12);
-}
-
-/* Back to Home: underline only on hover */
-
-.back-home-link {
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.back-home-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    text-decoration-color: #a99ac3;
-    color: var(--primary-dark);
-}
-
-
+/* Disabled Delete Category field */
 #deleteCategory:disabled {
     background-color: var(--bs-body-bg, #fff);
     color: var(--text-dark);
     opacity: 1;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 767px) {
+    .main-container {
+        padding-top: 22px;
+    }
+
+    .home-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 22px;
+    }
+
+    .home-heading h1 {
+        font-size: 28px;
+    }
+
+    .page-heading h2 {
+        font-size: 24px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .operations-heading {
+        margin-top: 30px;
+    }
+
+    .inventory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #productFormSection,
+    #updateProductFormSection {
+        padding: 20px 18px;
+    }
+
+    #deleteSection #deleteProductFormSection {
+        padding: 18px;
+        max-width: 100%;
+    }
+
+    .form-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .report-slider-container {
+        padding: 0 12px;
+    }
+
+    .report-slider-container .report-filter-card {
+        padding: 20px;
+    }
+}
+
+
+/* DELETE PRODUCT - INITIAL COMPACT CARD */
+
+#deleteSection #deleteProductFormSection {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box;
+    transition: max-width 0.3s ease;
+}
+
+/* EXPAND CARD AFTER PRODUCT DETAILS APPEAR */
+
+#deleteSection #deleteProductFormSection:has(#deleteCategoryColumn:not(.d-none)) {
+    max-width: 760px !important;
+}
+
+/* Increase only Delete Product ID input width */
+#deleteProductIdColumn {
+    flex: 0 0 85%;
+    max-width: 85%;
+}
+
+#deleteProductIdColumn .form-control,
+#deleteProductIdColumn .form-select {
+    width: 100%;
 }
