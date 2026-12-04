@@ -27,7 +27,7 @@ import com.samruddhi.productmanagement.service.ProductService;
 @RestController
 @RequestMapping("/api/v1/products")
 @Validated
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://product-management-system-static.vercel.app")
 public class ProductController {
 
     private final ProductService productService;

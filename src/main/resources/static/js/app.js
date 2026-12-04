@@ -1,4 +1,4 @@
-const API_URL = "/api/v1/products";
+const API_URL = "https://productdesk-backend.onrender.com/api/v1/products";
 
 let allProducts = [];
 
