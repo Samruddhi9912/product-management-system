@@ -269,6 +269,8 @@ The ProductDesk dashboard will be displayed.
 
 **Samruddhi K S**
 
+USN: 4AL24CS176
+
 Computer Science and Engineering
 
 GitHub: [Samruddhi9912](https://github.com/Samruddhi9912)
@@ -276,5 +278,12 @@ GitHub: [Samruddhi9912](https://github.com/Samruddhi9912)
 **Project Repository:** [Product Management System](https://github.com/Samruddhi9912/product-management-system)
 
 ---
+
+## Live Demo
+
+**Frontend:** https://product-management-system-static.vercel.app/
+
+**Backend API:** https://productdesk-backend.onrender.com/api/v1/products
+
 
 *ProductDesk – Simplifying Product and Inventory Management.*
