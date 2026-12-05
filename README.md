@@ -281,6 +281,8 @@ GitHub: [Samruddhi9912](https://github.com/Samruddhi9912)
 
 ## Live Demo
 
+**ProductDesk Website:** [Open Application](https://product-management-system-static.vercel.app/)
+
 **Frontend:** https://product-management-system-static.vercel.app/
 
 **Backend API:** https://productdesk-backend.onrender.com/api/v1/products
